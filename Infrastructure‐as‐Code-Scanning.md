@@ -8,6 +8,30 @@ The `advancedsecurity.iac-tasks` extension to Azure DevOps contributes custom ta
 
 The extension contains three custom tasks: `TemplateAnalyzerSarif`, `TerrascanSarif`, and `TrivySarif`. The subsections that follow describe the configuration for these three tasks.
 
+A minimal pipeline that uses all three of these custom tasks is shown below.
+
+```yaml
+trigger:
+- main
+
+pool:
+  name: Default
+  vmImage: 'windows-latest'
+
+jobs:
+- job: 'AdvancedSecurity'
+  displayName: IaC Scanning with Advanced Security
+  steps:
+    - task: TemplateAnalyzerSarif@1
+      displayName: Run Template Analyzer
+    - task: TerrascanSarif@1
+      displayName: Run Terrascan
+    - task: TrivySarif@1
+      displayName: Run Trivy
+    - task: AdvancedSecurity-Publish@1
+      displayName: Publish IaC Scanning Results to Advanced Security
+```
+
 ## `TemplateAnalyzerSarif` Configuration
 
 ```yaml
